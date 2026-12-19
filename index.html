@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G-Motion – Live wallpapers for Windows</title>
+<meta name="description" content="G-Motion turns your Windows desktop into a live wallpaper. One license key, one PC.">
+<style>
+  :root {
+    --bg: #f3f5fa;
+    --ink: #14172b;
+    --muted: #5a6078;
+    --line: #d9deec;
+    --accent: #5b3df5;
+    --accent-ink: #ffffff;
+    --panel: #ffffff;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1224;
+      --ink: #eceffa;
+      --muted: #9aa1bf;
+      --line: #272c4a;
+      --accent: #8a76ff;
+      --accent-ink: #0f1224;
+      --panel: #171b35;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; padding: 72px 0 72px; }
+  h1 {
+    font: 700 clamp(40px, 6vw, 68px)/1.04 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -.035em;
+    margin: 0 0 20px;
+  }
+  .lead { color: var(--muted); max-width: 34ch; margin: 0 0 32px; }
+  .buy { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: 600;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 10px;
+    transition: transform .12s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .price {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .price del {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 20px;
+    text-decoration-line: line-through;
+    text-decoration-color: #ef4444;
+    text-decoration-thickness: 2.5px;
+  }
+  .price .current {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+  .price small {
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 14px;
+  }
+
+  /* The wallpaper preview: the one moving thing on the page */
+  .screen {
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+    border: 8px solid var(--ink);
+    background: #0b0e24;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .screen i {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(34px);
+    opacity: .9;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .screen i:nth-child(1) { width: 55%; aspect-ratio: 1; background: #5b3df5; left: -8%; top: -20%; }
+  .screen i:nth-child(2) { width: 48%; aspect-ratio: 1; background: #12b5cb; right: -6%; top: 20%; animation-duration: 18s; animation-delay: -6s; }
+  .screen i:nth-child(3) { width: 40%; aspect-ratio: 1; background: #ff5d8f; left: 28%; bottom: -26%; animation-duration: 11s; animation-delay: -3s; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(18%, 14%) scale(1.25); }
+  }
+  .taskbar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 9%;
+    background: rgba(10, 12, 30, .55);
+    backdrop-filter: blur(8px);
+    z-index: 1;
+  }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 28px; letter-spacing: -.02em; margin: 0 0 28px; }
+
+  ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 20px; max-width: 640px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 16px; align-items: start; }
+  ol.steps li::before {
+    content: counter(s);
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 2px solid var(--accent); font-weight: 700; color: var(--accent);
+  }
+  ol.steps strong { display: block; }
+  ol.steps span { color: var(--muted); }
+
+  .final { text-align: center; }
+  .final p { color: var(--muted); max-width: 52ch; margin: 0 auto 28px; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen i { animation: none; }
+    .btn { transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Your desktop, in motion.</h1>
+      <p class="lead">G-Motion plays live wallpapers on Windows and keeps your PC running smoothly while it does.</p>
+      <div class="buy">
+        <a class="btn" href="https://my-first-worker.g-motion.workers.dev/buy">Buy license</a>
+        <div class="price">
+          <div class="price-row"><del>$9.99</del><span class="current">$3.99</span></div>
+          <small>One key, one PC. Paid in crypto.</small>
+        </div>
+      </div>
+    </div>
+    <div class="screen" role="img" aria-label="Preview of an animated wallpaper on a desktop">
+      <i></i><i></i><i></i>
+      <div class="taskbar"></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>How buying works</h2>
+      <ol class="steps">
+        <li><div><strong>Pay with crypto</strong><span>Press Buy license and choose your coin on the payment page.</span></div></li>
+        <li><div><strong>Get your key</strong><span>Your license key appears on the confirmation page as soon as the payment goes through. Crypto can take a few minutes. Keep that page open and save the key.</span></div></li>
+        <li><div><strong>Activate in G-Motion</strong><span>Open G-Motion, press Activate, and paste the key. The key then belongs to that PC.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Ready to move your desktop?</h2>
+      <p>A license works on one PC. If you lose your key, contact us with your payment details.</p>
+      <a class="btn" href="https://my-first-worker.g-motion.workers.dev/buy">Buy license</a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
